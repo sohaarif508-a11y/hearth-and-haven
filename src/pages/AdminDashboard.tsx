@@ -523,7 +523,6 @@ export const AdminDashboard: React.FC = () => {
                 </button>
               </div>
             </form>
-          </div>
         )}
       </div>
     </div>
