@@ -455,7 +455,6 @@ export const AdminDashboard: React.FC = () => {
                   value={editingProd.name}
                   onChange={(e) => setEditingProd({ ...editingProd, name: e.target.value })}
                   placeholder="Product Name"
-                  className="w-full px-3.5
                     className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl"
                   />
                 </div>
