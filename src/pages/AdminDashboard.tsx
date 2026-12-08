@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+﻿import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   BarChart3,
@@ -324,7 +324,7 @@ export const AdminDashboard: React.FC = () => {
               <div key={c.id} className="p-3 rounded-xl border border-stone-200 flex justify-between items-center text-sm">
                 <div>
                   <p className="font-semibold">{c.name}</p>
-                  <p className="text-xs text-stone-500">{c.department} · /{c.slug}</p>
+                  <p className="text-xs text-stone-500">{c.department} Â· /{c.slug}</p>
                 </div>
               </div>
             ))}
@@ -337,10 +337,10 @@ export const AdminDashboard: React.FC = () => {
           {orders.map((ord) => (
             <div key={ord.id} className="bg-white p-5 rounded-2xl border border-stone-200 flex flex-wrap justify-between items-center gap-4">
               <div className="text-sm">
-                <p className="font-bold text-stone-900">{ord.orderNumber} — ${ord.totalAmount.toFixed(2)}</p>
+                <p className="font-bold text-stone-900">{ord.orderNumber} â€” ${ord.totalAmount.toFixed(2)}</p>
                 <p className="text-stone-600">{ord.customerInfo.fullName} ({ord.customerInfo.email})</p>
                 <p className="text-xs text-stone-400">
-                  Payment: {ord.paymentMethod} ({ord.paymentStatus}) · {ord.items.length} item(s)
+                  Payment: {ord.paymentMethod} ({ord.paymentStatus}) Â· {ord.items.length} item(s)
                 </p>
               </div>
               <select
@@ -385,7 +385,7 @@ export const AdminDashboard: React.FC = () => {
                 <div>
                   <p className="font-bold">{c.code}</p>
                   <p className="text-xs text-stone-500">
-                    {c.discountType === 'percentage' ? `${c.discountValue}% off` : `$${c.discountValue} off`} · Min ${c.minOrderAmount}
+                    {c.discountType === 'percentage' ? `${c.discountValue}% off` : `$${c.discountValue} off`} Â· Min ${c.minOrderAmount}
                   </p>
                 </div>
                 <button
@@ -406,7 +406,7 @@ export const AdminDashboard: React.FC = () => {
             <div key={u.id} className="p-4 flex justify-between items-center text-sm">
               <div>
                 <p className="font-semibold">{u.fullName}</p>
-                <p className="text-xs text-stone-500">{u.email} · {u.phone || 'No phone'}</p>
+                <p className="text-xs text-stone-500">{u.email} Â· {u.phone || 'No phone'}</p>
               </div>
               <span className="px-2.5 py-1 rounded-full bg-stone-100 text-xs font-semibold capitalize">{u.role}</span>
             </div>
@@ -419,7 +419,7 @@ export const AdminDashboard: React.FC = () => {
           {reviews.map((r) => (
             <div key={r.id} className="bg-white p-4 rounded-2xl border border-stone-200 flex justify-between items-center gap-4 text-sm">
               <div>
-                <p className="font-semibold">{r.authorName} · {r.rating}★</p>
+                <p className="font-semibold">{r.authorName} Â· {r.rating}â˜…</p>
                 <p className="text-stone-600">{r.comment}</p>
               </div>
               <button
@@ -456,3 +456,79 @@ export const AdminDashboard: React.FC = () => {
                   onChange={(e) => setEditingProd({ ...editingProd, name: e.target.value })}
                   placeholder="Product Name"
                   className="w-full px-3.5
+                    className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-stone-500">Price ($)</label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    required
+                    value={editingProd.price}
+                    onChange={(e) => setEditingProd({ ...editingProd, price: Number(e.target.value) })}
+                    className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl"
+                  />
+                </div>
+                <div>
+                  <label className="text-xs font-semibold text-stone-500">Stock</label>
+                  <input
+                    type="number"
+                    required
+                    value={editingProd.stock}
+                    onChange={(e) => setEditingProd({ ...editingProd, stock: Number(e.target.value) })}
+                    className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-stone-500">Category</label>
+                  <input
+                    required
+                    value={editingProd.category}
+                    onChange={(e) => setEditingProd({ ...editingProd, category: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-stone-500">Image URL</label>
+                  <input
+                    value={editingProd.image}
+                    onChange={(e) => setEditingProd({ ...editingProd, image: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl"
+                  />
+                </div>
+                <div className="sm:col-span-2">
+                  <label className="text-xs font-semibold text-stone-500">Description</label>
+                  <textarea
+                    rows={3}
+                    value={editingProd.description}
+                    onChange={(e) => setEditingProd({ ...editingProd, description: e.target.value })}
+                    className="w-full px-3.5 py-2.5 border border-stone-200 rounded-xl"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-3 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowProdModal(false)}
+                  className="px-4 py-2 rounded-xl border border-stone-200 text-stone-600"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 rounded-xl bg-stone-900 text-white font-medium"
+                >
+                  Save Product
+                </button>
+              </div>
+            </form>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AdminDashboard;
